@@ -1,0 +1,108 @@
+Follow these instructions to create a custom Microsoft Azure image to deploy ArcGIS Enterprise on Microsoft Azure.
+
+## Azure Image - Packer Build Scripts
+
+1. **Create an Azure resource group** - During the build process, Packer creates temporary Azure resources as it builds the source virtual machine (VM). To capture that source VM for use as an image, you must define a resource group. The output from the Packer build process is stored in this resource group. 
+
+Create a resource group with New-AzResourceGroup Cmdlet found in Azure Az Powershell Module. The following example creates a resource group named myResourceGroup in the East US location:
+```
+New-AzResourceGroup -Name "mypackerGroup" -Location "East US"
+```
+
+To create the same resource group in the same location using Azure CLI, type the following:
+```
+az group create -l eastus -n "mypackerGroup" 
+```
+
+For an example of creating a resource group using Azure Portal, see this [Juniper article](https://www.juniper.net/documentation/en_US/vsrx/topics/task/multi-task/security-vsrx-azure-marketplace-resource-group.html).
+
+2. **Create Azure credentials** - Packer authenticates with Azure using a service principal. An Azure service principal is a security identity that you can use with apps, services, and automation tools like Packer. You control and define the permissions as to what operations the service principal can perform in Azure. Create a service principal with New-AzADServicePrincipal and assign permissions for the service principal to create and manage resources with New-AzRoleAssignment. The value for -DisplayName needs to be unique; replace with your own value.
+``` 
+$sp = New-AzADServicePrincipal -DisplayName "PackerServicePrincipal"
+$BSTR = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($sp.Secret)
+$plainPassword = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)
+New-AzRoleAssignment -RoleDefinitionName Contributor -ServicePrincipalName $sp.ApplicationId
+```
+
+Next, output the password and application ID.
+```
+$plainPassword
+$sp.ApplicationId
+```
+
+To authenticate to Azure, you also need to obtain your Azure tenant and subscription IDs with Get-AzSubscription:
+```
+Get-AzSubscription
+```
+
+See Microsoft documentation to create a service principal using [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli?view=azure-cli-latest) or using [Azure Portal](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal).
+
+3. **Create a Storage Account** as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/common/storage-quickstart-create-account?tabs=azure-portal)
+4. **Create a Blob Container** in the Storage Account as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blob-create-account-block-blob)
+5. **Create a AFS FileShare** in the Storage Account as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/files/storage-how-to-create-file-share)
+6. **Upload set up filess** to AFS FileShare. This is required to build an ArcGIS Enterprise or ArcGIS Desktop Azure image.
+    - Download the following setups from My Esri to create an ArcGIS Enterprise image:
+        - ArcGIS Server from my.esri.com
+        - ArcGIS Portal from my.esri.com
+        - ArcGIS Notebook Server from my.esri.com
+        - ArcGIS Data Store from my.esri.com
+        - ArcGIS Geoevent Server from my.esri.com
+        - IIS URL Rewrite Module 2 (https://www.iis.net/downloads/microsoft/url-rewrite)
+            - [Download](https://arcgisforserver.blob.core.windows.net/public/IIS_URL_Rewrite_Module_2/rewrite_amd64.msi)
+            - Product Code - 08F0318A-D113-4CF0-993E-50F191D397AD
+        - Microsoft Application Request Routing 3.0 (https://www.microsoft.com/en-us/download/details.aspx?id=47333)
+            - [Download](https://arcgisforserver.blob.core.windows.net/public/Microsoft_Application_Request_Routing_3.0/requestRouter_amd64.msi)
+            - Product Code - 279B4CB0-A213-4F94-B224-19D6F5C59942
+        - Microsoft SQL Server 2012 Native Client (https://docs.microsoft.com/en-us/sql/relational-databases/native-client/applications/installing-sql-server-native-client?view=sql-server-2017)
+            - [Download](https://arcgisforserver.blob.core.windows.net/public/Microsoft_SQL_Server_2012_Native_Client/sqlncli.msi)
+            - Product Code - B9274744-8BAE-4874-8E59-2610919CD419
+    - Download the following setups from My Esri to create an ArcGIS Desktop image:
+        - ArcGIS Desktop from my.esri.com
+        - ArcGIS Pro from my.esri.com
+        - ArcGIS License Manager from my.esri.com
+    - Copy setups to a temporary folder (C:\Setups).
+    - Update the parameter "SourcePath" to the file paths in the Install Configuration JSON File for each of the setups.
+    - Upload manually to AFS or use the upload_setups.py script (Appendix A at the bottom of this Readme) to do it.
+    - Once uploaded to AFS, update the "RemotePath" and "ProductId" parameters in the Install Configuration JSON File to the name and product ids of the setups respectively.
+7. **Clone [ArcGIS Packer](https://github.com/Esri/arcgis-packer)** image build scripts repo.
+8. **Clone [ArcGIS Module](https://github.com/Esri/arcgis-powershell-dsc)** version 2.1. Zip ArcGIS DSC Module folder in "Modules" Folder.
+9. **Edit packer-parameters.json** as required. Below is a description of parameters in the file.
+
+| Variable | Description |
+|---|---|
+| user_client_id  |  The Active Directory service principal associated with your builder. (View service principal ID with $sp.applicationId in Step 2) | 
+| user_client_secret |  The password or secret for your service principal. (View the auto-generated password with $plainPassword in Step 2) | 
+| user_tenant_id  | Tenant Id - The account identifier with which your client_id and subscription_id are associated. If not specified, tenant_id will be looked up using subscription_id. (Output from $sub.TenantId command in Step 2) | 
+| user_subscription_id  | Subscription under which the build will be performed. The service principal specified in client_id must have full access to this subscription, unless build_resource_group_name option is specified in which case it needs to have owner access to the existing resource group specified in build_resource_group_name parameter. (Output from $sub.SubscriptionId command in Step 2) | 
+| Azure_ResourceGroupName  |   Resource group under which the final artifact will be stored. | 
+| Azure_ImagePrefix  |  VHD prefix. The final artifacts will be named PREFIX-osDisk.UUID and PREFIX-vmTemplate.UUID. | 
+| Azure_StorageAccountName  | Storage account under which the final artifact will be stored.  | 
+| Azure_StorageContainerName  | Destination container name. Essentially the "directory" where your VHD will be organized in Azure. The captured VHD's URL will be https://<storage_account>.blob.core.windows.net/system/Microsoft.Compute/Images/<capture_container_name>/<capture_name_prefix>.xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.vhd. | 
+| Azure_Location  |  Azure datacenter in which your VM will build. | 
+| ArcGIS_Module_Zip_Source_File_Path  |  ArcGIS Powershell DSC Module zip file path created in Step 8 (Version 2.1 or greater). | 
+| Install_Config_Source_File_Path  | EnterpriseInstallConfiguration.json or DesktopInstallConfiguration.json File Path | 
+| Use_Azure_Files  | True if using Azure Files for staging ArcGIS Setups | 
+| Azure_Storage_Acc  | Storage Account Name associated with AFS stagging the Setups. | 
+| Azure_Storage_Acc_Key  | Storage Account Key associated with AFS stagging the Setups. | 
+| Azure_File_Share_Name  | Azure FileShare Name where setups are stagged. | 
+| Azure_File_Share_Endpoint_Suffix  | Azure FileShare Endpoint Suffix. ex - 'core.window.net' | 
+
+10. **Edit Install Configuration files** to be used by ArcGIS DSC Module to install. (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop image.)
+
+| Variable | Description |
+|---|---|
+| Name | Name of the ArcGIS or external component to install |
+| SourcePath | Temporary File path of component's setup |
+| RemotePath | If using AFS, FileName of the component setup. If using blob storage, SAS URL for component setup. |
+| LocalPath | File Path on build VM where setup will be staged. |
+| InstallDir | Installation drectory of setup if applicable |
+| Arguments | Arguments for silent installation of the setup |
+| PathChecked | File path to check installation of ArcGIS components succeeded |
+| ExtractedSetupRelativePath | Relative path of the Setup.exe |
+| IsMsi | True if component setup is an MSI installer |
+| ProductId | Product Id of component to be installed |
+
+11. **Run Packer build**
+```
+packer build -var-file=packer-parameters.json ArcGIS_Azure_Image_Build.json
+```
