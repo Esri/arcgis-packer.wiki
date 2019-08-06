@@ -67,41 +67,41 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
         - ArcGIS Pro
         - ArcGIS License Manager
     - Copy setup files to a temporary folder (C:\Setups).
-    - Update the parameter "SourcePath" to the file paths in the Install Configuration JSON File for each of the setups.
+    - Update the parameter "SourcePath" to the file paths in the Install Configuration JSON file for each of the setups.
     - Upload the files manually to AFS or use the upload_setups.py script (Appendix A at the bottom of this Readme) to do it.
-    - Once uploaded to AFS, update the "RemotePath" and "ProductId" parameters in the Install Configuration JSON File to the name and product ids of the setups respectively.
+    - Once uploaded to AFS, update the "RemotePath" and "ProductId" parameters in the Install Configuration JSON file to the name and product ids of the setups respectively.
 7. **Clone the [ArcGIS Packer](https://github.com/Esri/arcgis-packer)** image build scripts repo.
-8. **Clone [ArcGIS Module](https://github.com/Esri/arcgis-powershell-dsc)** version 2.1. Zip ArcGIS DSC Module folder in "Modules" Folder.
-9. **Edit the packer-parameters.json file** as required. Below is a description of parameters in the file.
+8. **Clone [ArcGIS Module](https://github.com/Esri/arcgis-powershell-dsc)** version 2.1. Create a zip file of the contents in the ArcGIS DSC Module folder (https://github.com/Esri/arcgis-powershell-dsc/Modules/ArcGIS) and save it in a local directory.
+9. **Edit the packer-parameters.json file** as required. This file is located in the arcgis-packer/Azure/Windows repo. Below is a description of parameters in the file.
 
 | Variable | Description |
 |---|---|
 | user_client_id  |  The Active Directory service principal associated with your builder. (View service principal ID with $sp.applicationId in Step 2) | 
 | user_client_secret |  The password or secret for your service principal. (View the auto-generated password with $plainPassword in Step 2) | 
-| user_tenant_id  | Tenant Id - The account identifier with which your client_id and subscription_id are associated. If not specified, tenant_id will be looked up using subscription_id. (Output from $sub.TenantId command in Step 2) | 
-| user_subscription_id  | Subscription under which the build will be performed. The service principal specified in client_id must have full access to this subscription, unless build_resource_group_name option is specified in which case it needs to have owner access to the existing resource group specified in build_resource_group_name parameter. (Output from $sub.SubscriptionId command in Step 2) | 
+| user_tenant_id  | Tenant Id - The account identifier with which your client_id and subscription_id are associated. If not specified, the script will use the subscription_id you specify to look up the tenant_id. (Output from $sub.TenantId command in Step 2) | 
+| user_subscription_id  | Subscription under which the build will be performed. The service principal specified in user_client_id must have full access to this subscription unless you specify the build_resource_group_name option, in which case the service principal needs to have owner access to the existing resource group specified in build_resource_group_name parameter. (Output from $sub.SubscriptionId command in Step 2) | 
 | Azure_ResourceGroupName  |   Resource group under which the final artifact will be stored. | 
 | Azure_ImagePrefix  |  VHD prefix. The final artifacts will be named PREFIX-osDisk.UUID and PREFIX-vmTemplate.UUID. | 
 | Azure_StorageAccountName  | Storage account under which the final artifact will be stored.  | 
 | Azure_StorageContainerName  | Destination container name. Essentially the "directory" where your VHD will be organized in Azure. The captured VHD's URL will be https://<storage_account>.blob.core.windows.net/system/Microsoft.Compute/Images/<capture_container_name>/<capture_name_prefix>.xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.vhd. | 
-| Azure_Location  |  Azure datacenter in which your VM will build. | 
-| ArcGIS_Module_Zip_Source_File_Path  |  ArcGIS Powershell DSC Module zip file path created in Step 8 (Version 2.1 or greater). | 
+| Azure_Location  |  Azure data center in which your VM will build. | 
+| ArcGIS_Module_Zip_Source_File_Path  |  ArcGIS PowerShell DSC Module zip file path created in Step 8 (Version 2.1 or greater). | 
 | Install_Config_Source_File_Path  | EnterpriseInstallConfiguration.json or DesktopInstallConfiguration.json File Path | 
-| Use_Azure_Files  | True if using Azure Files for staging ArcGIS Setups | 
-| Azure_Storage_Acc  | Storage Account Name associated with AFS stagging the Setups. | 
-| Azure_Storage_Acc_Key  | Storage Account Key associated with AFS stagging the Setups. | 
-| Azure_File_Share_Name  | Azure FileShare Name where setups are stagged. | 
+| Use_Azure_Files  | True if using Azure Files for staging ArcGIS setups | 
+| Azure_Storage_Acc  | Storage Account Name associated with the AFS where you uploaded the setup files in Step 6. | 
+| Azure_Storage_Acc_Key  | Storage Account Key associated with the AFS where you loaded the setup files. | 
+| Azure_File_Share_Name  | The name of the Azure FileShare where you loaded the setup files. | 
 | Azure_File_Share_Endpoint_Suffix  | Azure FileShare Endpoint Suffix. ex - 'core.window.net' | 
 
-10. **Edit Install Configuration files** to be used by ArcGIS DSC Module to install. (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop image.)
+10. **Edit the Install Configuration file** or files you will use with the ArcGIS DSC Module to install ArcGIS software. (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop image. Example files are provided in Azure/Windows/InstallConfigs.)
 
 | Variable | Description |
 |---|---|
 | Name | Name of the ArcGIS or external component to install |
-| SourcePath | Temporary File path of component's setup |
-| RemotePath | If using AFS, FileName of the component setup. If using blob storage, SAS URL for component setup. |
-| LocalPath | File Path on build VM where setup will be staged. |
-| InstallDir | Installation drectory of setup if applicable |
+| SourcePath | Temporary file path of component's setup |
+| RemotePath | If using AFS, the file name of the component setup. If using Blob storage, the SAS URL for the component setup. |
+| LocalPath | File path on the build VM where setup will be staged. |
+| InstallDir | Installation directory of setup if applicable |
 | Arguments | Arguments for silent installation of the setup |
 | PathChecked | File path to check installation of ArcGIS components succeeded |
 | ExtractedSetupRelativePath | Relative path of the Setup.exe |
