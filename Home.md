@@ -1,3 +1,3 @@
 Welcome to the ArcGIS Packer Templates wiki!
 
-This repository contains Packer template and helper scripts to help create custom images to deploy ArcGIS Enterprise and ArcGIS Workstation (ArcGIS Pro and Desktop) on Cloud Platforms using ESRI provided Cloud Builders. Only Microsoft Azure Cloud Platform is supported as of now.
+This repository contains Packer template and helper scripts to help create customized images of ArcGIS Enterprise and ArcGIS Workstation (ArcGIS Pro and Desktop) instead of using the images that Esri provides in the cloud marketplaces to meet requirements for governance, security, and patches. Packer templates only for Microsoft Azure Cloud Platform are provided here which allow you to build virtual machine images that can be used with ArcGIS Enterprise Cloud Builder for Microsoft Azure.
