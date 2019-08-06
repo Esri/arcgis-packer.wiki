@@ -1,10 +1,10 @@
 Follow these instructions to create a custom Microsoft Azure image to deploy ArcGIS Enterprise or ArcGIS Desktop on Microsoft Azure.
 
 ## Prerequisites
-- Packer 
-- Azure Subscription
-- ArcGIS PowerShell DSC Module (Version 2.1 or later)
-- ArcGIS Packer Github Repository
+- Install Packer on a local machine.
+- Obtain an Azure subscription.
+- Download [ArcGIS PowerShell DSC Module](https://github.com/Esri/arcgis-powershell-dsc) version 2.1, unzip the downloaded file and place the contents in a local directory. Create a zip file of all the contents of the Modules/ArcGIS folder in the local directory. You will provide the location of this zip file in the packer-parameters.json file (Step 7).  
+- Clone the [ArcGIS Packer](https://github.com/Esri/arcgis-packer) GitHub repository.
 
 ## Azure Image - Packer Build Scripts
 
@@ -51,15 +51,16 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
         - ArcGIS Server 
         - Portal for ArcGIS
         - ArcGIS Data Store
-        - ArcGIS Notebook Server (optional)
-        - ArcGIS Geoevent Server (optional)
+        - ArcGIS Notebook Server
+        - ArcGIS GeoEvent Server
+        - Web Styles
         - IIS URL Rewrite Module 2 (https://www.iis.net/downloads/microsoft/url-rewrite)
             - [Download](https://arcgisforserver.blob.core.windows.net/public/IIS_URL_Rewrite_Module_2/rewrite_amd64.msi)
             - Product Code - 08F0318A-D113-4CF0-993E-50F191D397AD
         - Microsoft Application Request Routing 3.0 (https://www.microsoft.com/en-us/download/details.aspx?id=47333)
             - [Download](https://arcgisforserver.blob.core.windows.net/public/Microsoft_Application_Request_Routing_3.0/requestRouter_amd64.msi)
             - Product Code - 279B4CB0-A213-4F94-B224-19D6F5C59942
-        - Microsoft SQL Server 2012 Native Client (https://docs.microsoft.com/en-us/sql/relational-databases/native-client/applications/installing-sql-server-native-client?view=sql-server-2017) (Required if you will use an Azure SQL Database or SQL Server on Azure database in your deployment.)
+        - Microsoft SQL Server 2012 Native Client (https://docs.microsoft.com/en-us/sql/relational-databases/native-client/applications/installing-sql-server-native-client?view=sql-server-2017)
             - [Download](https://arcgisforserver.blob.core.windows.net/public/Microsoft_SQL_Server_2012_Native_Client/sqlncli.msi)
             - Product Code - B9274744-8BAE-4874-8E59-2610919CD419
     - Download the following setups from My Esri ([https://my.esri.com](https://my.esri.com)) to create an ArcGIS Desktop image:
@@ -70,9 +71,7 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
     - Update the parameter "SourcePath" to the file paths in the Install Configuration JSON file for each of the setups.
     - Upload the files manually to AFS or use the upload_setups.py script (Appendix A at the bottom of this Readme) to do it.
     - Once uploaded to AFS, update the "RemotePath" and "ProductId" parameters in the Install Configuration JSON file to the name and product ids of the setups respectively.
-7. **Clone the [ArcGIS Packer](https://github.com/Esri/arcgis-packer)** image build scripts repo.
-8. **Clone [ArcGIS Module](https://github.com/Esri/arcgis-powershell-dsc)** version 2.1. Create a zip file of the contents in the ArcGIS DSC Module folder (https://github.com/Esri/arcgis-powershell-dsc/Modules/ArcGIS) and save it in a local directory.
-9. **Edit the packer-parameters.json file** as required. This file is located in the arcgis-packer/Azure/Windows repo. Below is a description of parameters in the file.
+7. **Edit the packer-parameters.json file** as required. This file is located in the arcgis-packer/Azure/Windows repo. Below is a description of parameters in the file.
 
 | Variable | Description |
 |---|---|
@@ -93,7 +92,7 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
 | Azure_File_Share_Name  | The name of the Azure FileShare where you loaded the setup files. | 
 | Azure_File_Share_Endpoint_Suffix  | Azure FileShare Endpoint Suffix. ex - 'core.window.net' | 
 
-10. **Edit the Install Configuration file** or files you will use with the ArcGIS DSC Module to install ArcGIS software. (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop image. Example files are provided in Azure/Windows/InstallConfigs.)
+8. **Edit the Install Configuration file** or files you will use with the ArcGIS DSC Module to install ArcGIS software. (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop image. Example files are provided in Azure/Windows/InstallConfigs.)
 
 | Variable | Description |
 |---|---|
@@ -108,7 +107,7 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
 | IsMsi | True if component setup is an MSI installer |
 | ProductId | Product Id of component to be installed |
 
-11. **Run Packer build**
+9. **Run Packer build**
 ```
 packer build -var-file=packer-parameters.json ArcGIS_Azure_Image_Build.json
 ```
