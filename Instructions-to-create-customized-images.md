@@ -86,7 +86,7 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
 | Azure_StorageAccountName  | Storage account under which the final artifact will be stored.  | 
 | Azure_StorageContainerName  | Destination container name. Essentially the "directory" where your VHD will be organized in Azure. The captured VHD's URL will be https://<storage_account>.blob.core.windows.net/system/Microsoft.Compute/Images/<capture_container_name>/<capture_name_prefix>.xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.vhd. | 
 | Azure_Location  |  Azure data center in which your VM will build. | 
-| ArcGIS_Module_Zip_Source_File_Path  |  ArcGIS PowerShell DSC Module zip file path created in Step 8 (Version 2.1 or greater). | 
+| ArcGIS_Module_Zip_Source_File_Path  |  ArcGIS PowerShell DSC Module zip file path created in the Prerequisites (Version 2.1 or greater). | 
 | Install_Config_Source_File_Path  | EnterpriseInstallConfiguration.json or DesktopInstallConfiguration.json File Path | 
 | Use_Azure_Files  | True if using Azure Files for staging ArcGIS setups | 
 | Azure_Storage_Acc  | Storage Account Name associated with the AFS where you uploaded the setup files in Step 6. | 
