@@ -1,4 +1,4 @@
-**Pre-requisite**
+**Prerequisites**
 - Python 3
 - Open a Command Line Window and run the following to install the Azure Storage python package  
  ```pip install azure-storage-file```
