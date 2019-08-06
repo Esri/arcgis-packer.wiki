@@ -1,4 +1,4 @@
-Follow these instructions to create a custom Microsoft Azure image to deploy ArcGIS Enterprise on Microsoft Azure.
+Follow these instructions to create a custom Microsoft Azure image to deploy ArcGIS Enterprise or ArcGIS Desktop on Microsoft Azure.
 
 ## Prerequisites
 - Packer 
@@ -10,7 +10,7 @@ Follow these instructions to create a custom Microsoft Azure image to deploy Arc
 
 1. **Create an Azure resource group** - During the build process, Packer creates temporary Azure resources as it builds the source virtual machine (VM). To capture that source VM for use as an image, you must define a resource group. The output from the Packer build process is stored in this resource group. 
 
-Create a resource group with New-AzResourceGroup Cmdlet found in Azure Az Powershell Module. The following example creates a resource group named myResourceGroup in the East US location:
+Create a resource group with the [New-AzResourceGroup Cmdlet](https://docs.microsoft.com/en-us/powershell/module/az.resources/new-azresourcegroup?view=azps-2.5.0) found in the Azure Az PowerShell module. The following example creates a resource group named myResourceGroup in the East US location:
 ```
 New-AzResourceGroup -Name "mypackerGroup" -Location "East US"
 ```
@@ -20,9 +20,9 @@ To create the same resource group in the same location using Azure CLI, type the
 az group create -l eastus -n "mypackerGroup" 
 ```
 
-For an example of creating a resource group using Azure Portal, see this [Juniper article](https://www.juniper.net/documentation/en_US/vsrx/topics/task/multi-task/security-vsrx-azure-marketplace-resource-group.html).
+For an example of creating a resource group using the Microsoft Azure Portal, see this [Juniper article](https://www.juniper.net/documentation/en_US/vsrx/topics/task/multi-task/security-vsrx-azure-marketplace-resource-group.html).
 
-2. **Create Azure credentials** - Packer authenticates with Azure using a service principal. An Azure service principal is a security identity that you can use with apps, services, and automation tools like Packer. You control and define the permissions as to what operations the service principal can perform in Azure. Create a service principal with New-AzADServicePrincipal and assign permissions for the service principal to create and manage resources with New-AzRoleAssignment. The value for -DisplayName needs to be unique; replace with your own value.
+2. **Create Azure credentials** - Packer authenticates with Azure using a service principal. An Azure service principal is a security identity that you can use with apps, services, and automation tools like Packer. You control and define the permissions as to what operations the service principal can perform in Azure. Use the New-AzADServicePrincipal Cmdlet to create a service principal. Use the New-AzRoleAssignment Cmdlet to assign permissions on the service principal to create and manage resources. The value for -DisplayName needs to be unique; replace "PackerServicePrinicipal" in the following example with your own value.
 ``` 
 $sp = New-AzADServicePrincipal -DisplayName "PackerServicePrincipal"
 $BSTR = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($sp.Secret)
@@ -43,36 +43,36 @@ Get-AzSubscription
 
 See Microsoft documentation to create a service principal using [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli?view=azure-cli-latest) or using [Azure Portal](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal).
 
-3. **Create a Storage Account** as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/common/storage-quickstart-create-account?tabs=azure-portal)
-4. **Create a Blob Container** in the Storage Account as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blob-create-account-block-blob)
-5. **Create a AFS FileShare** in the Storage Account as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/files/storage-how-to-create-file-share)
-6. **Upload set up filess** to AFS FileShare. This is required to build an ArcGIS Enterprise or ArcGIS Desktop Azure image.
-    - Download the following setups from My Esri to create an ArcGIS Enterprise image:
-        - ArcGIS Server from my.esri.com
-        - ArcGIS Portal from my.esri.com
-        - ArcGIS Notebook Server from my.esri.com
-        - ArcGIS Data Store from my.esri.com
-        - ArcGIS Geoevent Server from my.esri.com
+3. **Create a storage account** as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/common/storage-quickstart-create-account?tabs=azure-portal)
+4. **Create a Blob container** in the storage account as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-portal#create-a-container)
+5. **Create a file share in Azure Files (AFS)** in the storage account as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/files/storage-how-to-create-file-share)
+6. **Upload setup files** to AFS. This is required to build an ArcGIS Enterprise or ArcGIS Desktop Azure image.
+    - Download the following setups from My Esri ([https://my.esri.com](https://my.esri.com)) to create an ArcGIS Enterprise image:
+        - ArcGIS Server 
+        - Portal for ArcGIS
+        - ArcGIS Data Store
+        - ArcGIS Notebook Server (optional)
+        - ArcGIS Geoevent Server (optional)
         - IIS URL Rewrite Module 2 (https://www.iis.net/downloads/microsoft/url-rewrite)
             - [Download](https://arcgisforserver.blob.core.windows.net/public/IIS_URL_Rewrite_Module_2/rewrite_amd64.msi)
             - Product Code - 08F0318A-D113-4CF0-993E-50F191D397AD
         - Microsoft Application Request Routing 3.0 (https://www.microsoft.com/en-us/download/details.aspx?id=47333)
             - [Download](https://arcgisforserver.blob.core.windows.net/public/Microsoft_Application_Request_Routing_3.0/requestRouter_amd64.msi)
             - Product Code - 279B4CB0-A213-4F94-B224-19D6F5C59942
-        - Microsoft SQL Server 2012 Native Client (https://docs.microsoft.com/en-us/sql/relational-databases/native-client/applications/installing-sql-server-native-client?view=sql-server-2017)
+        - Microsoft SQL Server 2012 Native Client (https://docs.microsoft.com/en-us/sql/relational-databases/native-client/applications/installing-sql-server-native-client?view=sql-server-2017) (Required if you will use an Azure SQL Database or SQL Server on Azure database in your deployment.)
             - [Download](https://arcgisforserver.blob.core.windows.net/public/Microsoft_SQL_Server_2012_Native_Client/sqlncli.msi)
             - Product Code - B9274744-8BAE-4874-8E59-2610919CD419
-    - Download the following setups from My Esri to create an ArcGIS Desktop image:
-        - ArcGIS Desktop from my.esri.com
-        - ArcGIS Pro from my.esri.com
-        - ArcGIS License Manager from my.esri.com
-    - Copy setups to a temporary folder (C:\Setups).
+    - Download the following setups from My Esri ([https://my.esri.com](https://my.esri.com)) to create an ArcGIS Desktop image:
+        - ArcGIS Desktop
+        - ArcGIS Pro
+        - ArcGIS License Manager
+    - Copy setup files to a temporary folder (C:\Setups).
     - Update the parameter "SourcePath" to the file paths in the Install Configuration JSON File for each of the setups.
-    - Upload manually to AFS or use the upload_setups.py script (Appendix A at the bottom of this Readme) to do it.
+    - Upload the files manually to AFS or use the upload_setups.py script (Appendix A at the bottom of this Readme) to do it.
     - Once uploaded to AFS, update the "RemotePath" and "ProductId" parameters in the Install Configuration JSON File to the name and product ids of the setups respectively.
-7. **Clone [ArcGIS Packer](https://github.com/Esri/arcgis-packer)** image build scripts repo.
+7. **Clone the [ArcGIS Packer](https://github.com/Esri/arcgis-packer)** image build scripts repo.
 8. **Clone [ArcGIS Module](https://github.com/Esri/arcgis-powershell-dsc)** version 2.1. Zip ArcGIS DSC Module folder in "Modules" Folder.
-9. **Edit packer-parameters.json** as required. Below is a description of parameters in the file.
+9. **Edit the packer-parameters.json file** as required. Below is a description of parameters in the file.
 
 | Variable | Description |
 |---|---|
