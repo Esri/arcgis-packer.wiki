@@ -1,5 +1,11 @@
 Follow these instructions to create a custom Microsoft Azure image to deploy ArcGIS Enterprise on Microsoft Azure.
 
+## Prerequisites
+- Packer 
+- Azure Subscription
+- ArcGIS PowerShell DSC Module (Version 2.1 or later)
+- ArcGIS Packer Github Repository
+
 ## Azure Image - Packer Build Scripts
 
 1. **Create an Azure resource group** - During the build process, Packer creates temporary Azure resources as it builds the source virtual machine (VM). To capture that source VM for use as an image, you must define a resource group. The output from the Packer build process is stored in this resource group. 
