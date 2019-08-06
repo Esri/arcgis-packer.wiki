@@ -68,9 +68,10 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
         - ArcGIS Pro
         - ArcGIS License Manager
     - Copy setup files to a temporary folder (C:\Setups).
-    - Update the parameter "SourcePath" to the file paths in the Install Configuration JSON file for each of the setups.
-    - Upload the files manually to AFS or use the upload_setups.py script (Appendix A at the bottom of this Readme) to do it.
-    - Once uploaded to AFS, update the "RemotePath" and "ProductId" parameters in the Install Configuration JSON file to the name and product ids of the setups respectively.
+    - Do one of the following to upload ArcGIS Enterprise or ArcGIS Desktop setup files:
+              * Use the upload_setups.py script (Appendix A at the bottom of this Readme). In the Install Configuration JSON file (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop), set the "SourcePath" parameter to the file paths and names of each of the setup files.
+              * Upload the files manually to AFS or use the upload_setups.py script (Appendix A at the bottom of this Readme) to do it.
+    - Once uploaded to AFS, update the "RemotePath" and "ProductId" parameters in the Install Configuration JSON file or files to the name and product ids of the setups respectively. (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop image. Example files are provided in Azure/Windows/InstallConfigs.)
 7. **Edit the packer-parameters.json file** as required. This file is located in the arcgis-packer/Azure/Windows repo. Below is a description of parameters in the file.
 
 | Variable | Description |
