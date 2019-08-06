@@ -68,10 +68,11 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
         - ArcGIS Pro
         - ArcGIS License Manager
     - Copy setup files to a temporary folder (C:\Setups).
-    - Do one of the following to upload ArcGIS Enterprise or ArcGIS Desktop setup files:
-              * Use the upload_setups.py script (Appendix A at the bottom of this Readme). In the Install Configuration JSON file (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop), set the "SourcePath" parameter to the file paths and names of each of the setup files.
-              * Upload the files manually to AFS or use the upload_setups.py script (Appendix A at the bottom of this Readme) to do it.
-    - Once uploaded to AFS, update the "RemotePath" and "ProductId" parameters in the Install Configuration JSON file or files to the name and product ids of the setups respectively. (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop image. Example files are provided in Azure/Windows/InstallConfigs.)
+    - Update the "RemotePath", "ProductId", and "SourcePath" parameters in the Install Configuration JSON file to the name, product ids, and local file paths of the setups respectively. (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or DesktopInstallConfiguration.json for ArcGIS Desktop image. Example files are provided in Azure/Windows/InstallConfigs.)
+    - Do one of the following to upload ArcGIS Enterprise or ArcGIS Desktop setup files  
+
+       - Use the upload_setups.py script (Appendix A at the bottom of this Readme).
+       - Upload the files manually to AFS.
 7. **Edit the packer-parameters.json file** as required. This file is located in the arcgis-packer/Azure/Windows repo. Below is a description of parameters in the file.
 
 | Variable | Description |
@@ -108,7 +109,7 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
 | IsMsi | True if component setup is an MSI installer |
 | ProductId | Product Id of component to be installed |
 
-9. **Run Packer build**
+9. **Run Packer build** - Open a Windows command line on the machine where Packer is installed, change directories to the Azure/Windows folder in the directory where you cloned the ArcGIS Packer repository, and run the following:
 ```
 packer build -var-file=packer-parameters.json ArcGIS_Azure_Image_Build.json
 ```
