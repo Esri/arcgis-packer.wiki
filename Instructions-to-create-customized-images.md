@@ -54,6 +54,7 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
         - ArcGIS Notebook Server
         - ArcGIS GeoEvent Server
         - Web Styles
+     - Download the following setups using the Download link provided:
         - IIS URL Rewrite Module 2 (https://www.iis.net/downloads/microsoft/url-rewrite)
             - [Download](https://arcgisforserver.blob.core.windows.net/public/IIS_URL_Rewrite_Module_2/rewrite_amd64.msi)
             - Product Code - 08F0318A-D113-4CF0-993E-50F191D397AD
