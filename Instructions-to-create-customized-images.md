@@ -55,13 +55,13 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
         - ArcGIS GeoEvent Server
         - Web Styles
      - For ArcGIS Enterprise images, download the following setups using the Download link provided:
-        - IIS URL Rewrite Module 2 (https://www.iis.net/downloads/microsoft/url-rewrite)
+        - IIS URL Rewrite Module 2
             - [Download](https://arcgisforserver.blob.core.windows.net/public/IIS_URL_Rewrite_Module_2/rewrite_amd64.msi)
             - Product Code - 08F0318A-D113-4CF0-993E-50F191D397AD
-        - Microsoft Application Request Routing 3.0 (https://www.microsoft.com/en-us/download/details.aspx?id=47333)
+        - Microsoft Application Request Routing 3.0
             - [Download](https://arcgisforserver.blob.core.windows.net/public/Microsoft_Application_Request_Routing_3.0/requestRouter_amd64.msi)
             - Product Code - 279B4CB0-A213-4F94-B224-19D6F5C59942
-        - Microsoft SQL Server 2012 Native Client (https://docs.microsoft.com/en-us/sql/relational-databases/native-client/applications/installing-sql-server-native-client?view=sql-server-2017)
+        - Microsoft SQL Server 2012 Native Client
             - [Download](https://arcgisforserver.blob.core.windows.net/public/Microsoft_SQL_Server_2012_Native_Client/sqlncli.msi)
             - Product Code - B9274744-8BAE-4874-8E59-2610919CD419
     - Download the following setups from My Esri ([https://my.esri.com](https://my.esri.com)) to create an ArcGIS Desktop image:
