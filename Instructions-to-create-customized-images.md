@@ -114,3 +114,5 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
 ```
 packer build -var-file=packer-parameters.json ArcGIS_Azure_Image_Build.json
 ```
+
+When your deployment finishes, 
