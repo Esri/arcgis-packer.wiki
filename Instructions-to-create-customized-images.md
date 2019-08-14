@@ -115,4 +115,8 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
 packer build -var-file=packer-parameters.json ArcGIS_Azure_Image_Build.json
 ```
 
-Once the Packer template executes successfully, you can access the image you created using a URL in the format https://<Azure_StorageAccountName>.blob.core.windows.net/system/Microsoft.Compute/Images/<Azure_StorageContainerName>/<Azure_ImagePrefix>.xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.vhd. You can use this URL in the ArcGIS Enterprise Cloud Builder for Microsoft Azure.
+Once the Packer template executes successfully, you can access the image you created using a URL in the following format:  
+ ```
+https://<Azure_StorageAccountName>.blob.core.windows.net/system/Microsoft.Compute/Images/<Azure_StorageContainerName>/<Azure_ImagePrefix>.xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.vhd
+```  
+You can use this URL in the ArcGIS Enterprise Cloud Builder for Microsoft Azure.
