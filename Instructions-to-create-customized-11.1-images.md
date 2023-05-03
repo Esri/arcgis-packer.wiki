@@ -61,9 +61,12 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
         - ArcGIS Pro
         - ArcGIS License Manager
     - For ArcGIS Enterprise and Pro images, download the following setups using the Download link provided:
+        - Microsoft ODBC Driver 17 for SQL Server
+            - [Download](https://arcgisforserver.blob.core.windows.net/public/SQLNativeClients/msodbcsql_17.10.2.1_x64.msi)
+            - Product Code - E5E7F122-05CC-4B9E-B162-0E99AE8CAB6E
         - Microsoft ODBC Driver 18 for SQL Server
-            - [Download](https://arcgisforserver.blob.core.windows.net/public/SQLNativeClients/msodbcsql_18.0.1.1_x64.msi)
-            - Product Code - C06BE5BC-2AA4-42FC-B8F8-7236F070B0EA
+            - [Download](https://arcgisforserver.blob.core.windows.net/public/SQLNativeClients/msodbcsql_18.1.2.1_x64.msi)
+            - Product Code - ABBE0FFF-BE91-4236-BD68-EB442A0D5CE0
         - Microsoft SQL Command Line Utility 15
             - [Download](https://arcgisforserver.blob.core.windows.net/public/SQLNativeClients/MsSqlCmdLnUtils.msi)
             - Product Code - EDA3FABE-E481-4E69-A7B0-E845DF0FEC22
