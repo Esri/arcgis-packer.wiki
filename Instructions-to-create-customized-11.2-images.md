@@ -62,15 +62,19 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
         - ArcGIS Pro
         - ArcGIS License Manager
     - For ArcGIS Enterprise and Pro images, download the following setups using the Download link provided:
-        - Microsoft ODBC Driver 17 for SQL Server
-            - [Download](https://arcgisforserver.blob.core.windows.net/public/SQLNativeClients/msodbcsql_17.10.2.1_x64.msi)
-            - Product Code - E5E7F122-05CC-4B9E-B162-0E99AE8CAB6E
-        - Microsoft ODBC Driver 18 for SQL Server
-            - [Download](https://arcgisforserver.blob.core.windows.net/public/SQLNativeClients/msodbcsql_18.1.2.1_x64.msi)
-            - Product Code - ABBE0FFF-BE91-4236-BD68-EB442A0D5CE0
+        - Microsoft ASP.NET Core Runtime - Windows Hosting Bundle 6.x
+            - [Download](https://links.esri.com/download-hosting-bundle)
+        - Microsoft Web Deploy 3.6
+            - [Download](https://links.esri.com/download-web-deploy)
+        - Microsoft ODBC Driver 17 for SQL Server (17.10.5)
+            - [Download](https://download.microsoft.com/download/6/f/f/6ffefc73-39ab-4cc0-bb7c-4093d64c2669/en-US/17.10.5.1/x64/msodbcsql.msi)
+            - Product Code - 57B9F896-DE52-4CFA-B7DE-9EFD00A1E020
+        - Microsoft ODBC Driver 18 for SQL Server (18.3.2.1)
+            - [Download](https://download.microsoft.com/download/4/f/e/4fed6f4b-dc42-4255-b4b4-70f8e2a35a63/en-US/18.3.2.1/x64/msodbcsql.msi)
+            - Product Code - 4250BFD2-7B44-4EE5-9595-3A448829B329
         - Microsoft SQL Command Line Utility 15
-            - [Download](https://arcgisforserver.blob.core.windows.net/public/SQLNativeClients/MsSqlCmdLnUtils.msi)
-            - Product Code - EDA3FABE-E481-4E69-A7B0-E845DF0FEC22
+            - [Download](https://download.microsoft.com/download/a/a/4/aa47b3b0-9f67-441d-8b00-e74cd845ea9f/EN/x64/MsSqlCmdLnUtils.msi)
+            - Product Code - 6F11B2D6-193B-4216-A8E6-D7092834F8FB
     - Copy setup files to a temporary folder (C:\Setups).
     - Update the "RemotePath", "ProductId", and "SourcePath" parameters in the Install Configuration JSON file to the name, product ids, and local file paths of the setups respectively. (EnterpriseInstallConfiguration.json for ArcGIS Enterprise or ProInstallConfiguration.json for ArcGIS Pro image. Example files are provided in Azure/Windows/InstallConfigs.)
     - Do one of the following to upload ArcGIS Enterprise or ArcGIS Pro setup files  
