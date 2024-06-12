@@ -48,8 +48,8 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
 5. **Create a file share in Azure Files (AFS)** in the storage account as shown [in Microsoft Azure documentation](https://docs.microsoft.com/en-us/azure/storage/files/storage-how-to-create-file-share)
 6. **Upload setup files** to AFS. This is required to build an ArcGIS Enterprise or ArcGIS Pro Azure image.
     - Download the following setups from My Esri ([https://my.esri.com](https://my.esri.com)) to create an ArcGIS Enterprise image:
-        - ArcGIS Server 
-        - Portal for ArcGIS
+        - ArcGIS Server (Setup + Volume)
+        - Portal for ArcGIS (Setup + Volume)
         - ArcGIS Data Store
         - ArcGIS Notebook Server
         - ArcGIS GeoEvent Server
@@ -62,16 +62,16 @@ See Microsoft documentation to create a service principal using [Azure CLI](http
         - ArcGIS Pro
         - ArcGIS License Manager
     - For ArcGIS Enterprise and Pro images, download the following setups using the Download link provided:
-        - Microsoft ASP.NET Core Runtime - Windows Hosting Bundle 6.x
-            - [Download](https://links.esri.com/download-hosting-bundle)
+        - Microsoft ASP.NET Core Runtime - Windows Hosting Bundle 8.x
+            - [Download](https://links.esri.com/download-hosting-bundle-8x)
         - Microsoft Web Deploy 3.6
             - [Download](https://links.esri.com/download-web-deploy)
-        - Microsoft ODBC Driver 17 for SQL Server (17.10.5)
-            - [Download](https://download.microsoft.com/download/6/f/f/6ffefc73-39ab-4cc0-bb7c-4093d64c2669/en-US/17.10.5.1/x64/msodbcsql.msi)
-            - Product Code - 57B9F896-DE52-4CFA-B7DE-9EFD00A1E020
-        - Microsoft ODBC Driver 18 for SQL Server (18.3.2.1)
-            - [Download](https://download.microsoft.com/download/4/f/e/4fed6f4b-dc42-4255-b4b4-70f8e2a35a63/en-US/18.3.2.1/x64/msodbcsql.msi)
-            - Product Code - 4250BFD2-7B44-4EE5-9595-3A448829B329
+        - Microsoft ODBC Driver 17 for SQL Server (17.10.6.1)
+            - [Download](https://download.microsoft.com/download/6/f/f/6ffefc73-39ab-4cc0-bb7c-4093d64c2669/en-US/17.10.6.1/x64/msodbcsql.msi)
+            - Product Code - 0E0F96AC-80DE-4400-A40C-429D63293651
+        - Microsoft ODBC Driver 18 for SQL Server (18.3.3.1)
+            - [Download](https://download.microsoft.com/download/4/f/e/4fed6f4b-dc42-4255-b4b4-70f8e2a35a63/en-US/18.3.3.1/x64/msodbcsql.msi)
+            - Product Code - 3C6CE53F-AF0C-4CC3-9A7E-4E7909FA4EF7
         - Microsoft SQL Command Line Utility 15
             - [Download](https://download.microsoft.com/download/a/a/4/aa47b3b0-9f67-441d-8b00-e74cd845ea9f/EN/x64/MsSqlCmdLnUtils.msi)
             - Product Code - 6F11B2D6-193B-4216-A8E6-D7092834F8FB
