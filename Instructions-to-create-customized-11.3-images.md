@@ -127,4 +127,4 @@ packer build -var-file=packer-parameters.json -only="<pro-image-builder | enterp
 ```
 
 Once the Packer template executes successfully, you can access the image in Shared Compute Gallery `Azure_ComputeGalleryName` and Image Definition Name `Azure_ImageVersion`
-You can use this Shared Image Gallery in the ArcGIS Enterprise Cloud Builder 11.1 for Microsoft Azure.
+You can use this Shared Image Gallery in the ArcGIS Enterprise Cloud Builder 11.3 for Microsoft Azure.
