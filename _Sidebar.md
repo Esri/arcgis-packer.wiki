@@ -1,4 +1,5 @@
 ### [Home](Home)
+### [Instructions to create customized 12.0 images](Instructions-to-create-customized-12.0-images)
 ### [Instructions to create customized 11.5 images](Instructions-to-create-customized-11.5-images)
 ### [Instructions to create customized 11.4 images](Instructions-to-create-customized-11.4-images)
 ### [Instructions to create customized 11.3 images](Instructions-to-create-customized-11.3-images)
